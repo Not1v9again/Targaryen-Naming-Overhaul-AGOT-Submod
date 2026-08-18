@@ -1,0 +1,27 @@
+﻿########################################
+# TARGARYEN NAME PENALTIES
+########################################
+
+# Applied to a father who names his son Maegor.
+tno_named_son_maegor_parent_modifier = {
+	general_opinion = -50
+	monthly_prestige = -0.5
+}
+
+# Applied to a son named Maegor.
+tno_named_maegor_modifier = {
+	general_opinion = -25
+	monthly_prestige = -0.25
+}
+
+# Applied to a father who names his son Aenys.
+tno_named_son_aenys_parent_modifier = {
+	general_opinion = -50
+	monthly_prestige = -0.5
+}
+
+# Applied to a son named Aenys.
+tno_named_aenys_modifier = {
+	general_opinion = -15
+	monthly_prestige = -0.25
+}
