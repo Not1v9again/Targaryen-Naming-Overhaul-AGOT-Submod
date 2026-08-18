@@ -1,0 +1,708 @@
+﻿targaryen_naming_birth_effect = {
+
+	########################################
+	# ONLY MALE HOUSE TARGARYEN CHILDREN
+	########################################
+
+	if = {
+		limit = {
+			exists = scope:child
+			exists = scope:father
+
+			scope:child = {
+				is_female = no
+
+				house ?= {
+					has_base_name = "dynn_Targaryen"
+				}
+			}
+		}
+
+		########################################
+		# PRIMARY HEIR
+		########################################
+
+		if = {
+			limit = {
+				scope:child = {
+					is_primary_heir_of = scope:father
+				}
+			}
+
+			random_list = {
+
+				################################
+				# ROYAL CORE
+				################################
+
+				120 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aegon }
+					}
+					scope:child = { change_first_name = Aegon }
+				}
+
+				120 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aemon }
+					}
+					scope:child = { change_first_name = Aemon }
+				}
+
+				120 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Viserys }
+					}
+					scope:child = { change_first_name = Viserys }
+				}
+
+				120 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Jaehaerys }
+					}
+					scope:child = { change_first_name = Jaehaerys }
+				}
+
+				120 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Daeron }
+					}
+					scope:child = { change_first_name = Daeron }
+				}
+
+
+				################################
+				# ESTABLISHED ROYAL NAMES
+				################################
+
+				70 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Baelon }
+					}
+					scope:child = { change_first_name = Baelon }
+				}
+
+				70 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Baelor }
+					}
+					scope:child = { change_first_name = Baelor }
+				}
+
+				70 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aerys }
+					}
+					scope:child = { change_first_name = Aerys }
+				}
+
+
+				################################
+				# PRESTIGIOUS
+				################################
+
+				35 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Daemon }
+					}
+					scope:child = { change_first_name = Daemon }
+				}
+
+				35 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Maekar }
+					}
+					scope:child = { change_first_name = Maekar }
+				}
+
+
+				################################
+				# UNUSUAL HEIR NAMES
+				################################
+
+				15 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aemond }
+					}
+					scope:child = { change_first_name = Aemond }
+				}
+
+				15 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Rhaegar }
+					}
+					scope:child = { change_first_name = Rhaegar }
+				}
+			}
+		}
+
+
+		########################################
+		# ORDINARY TARGARYEN SON
+		########################################
+
+		else = {
+
+			random_list = {
+
+				################################
+				# VERY COMMON
+				################################
+
+				100 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aegon }
+					}
+					scope:child = { change_first_name = Aegon }
+				}
+
+				100 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aemon }
+					}
+					scope:child = { change_first_name = Aemon }
+				}
+
+				100 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Viserys }
+					}
+					scope:child = { change_first_name = Viserys }
+				}
+
+				100 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Jaehaerys }
+					}
+					scope:child = { change_first_name = Jaehaerys }
+				}
+
+				100 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Daeron }
+					}
+					scope:child = { change_first_name = Daeron }
+				}
+
+
+				################################
+				# COMMON
+				################################
+
+				50 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Baelon }
+					}
+					scope:child = { change_first_name = Baelon }
+				}
+
+				50 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Baelor }
+					}
+					scope:child = { change_first_name = Baelor }
+				}
+
+				50 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Daemon }
+					}
+					scope:child = { change_first_name = Daemon }
+				}
+
+				50 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aerys }
+					}
+					scope:child = { change_first_name = Aerys }
+				}
+
+
+				################################
+				# UNCOMMON
+				################################
+
+				20 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Haegon }
+					}
+					scope:child = { change_first_name = Haegon }
+				}
+
+				20 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Vaegon }
+					}
+					scope:child = { change_first_name = Vaegon }
+				}
+
+				20 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Gaemon }
+					}
+					scope:child = { change_first_name = Gaemon }
+				}
+
+
+				################################
+				# RARE
+				################################
+
+				8 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Rhaegar }
+					}
+					scope:child = { change_first_name = Rhaegar }
+				}
+
+				8 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Rhaegel }
+					}
+					scope:child = { change_first_name = Rhaegel }
+				}
+
+				8 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Maelor }
+					}
+					scope:child = { change_first_name = Maelor }
+				}
+
+				8 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aethan }
+					}
+					scope:child = { change_first_name = Aethan }
+				}
+
+				8 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Maekar }
+					}
+					scope:child = { change_first_name = Maekar }
+				}
+
+				8 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Daemion }
+					}
+					scope:child = { change_first_name = Daemion }
+				}
+
+				8 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Valerion }
+					}
+					scope:child = { change_first_name = Valerion }
+				}
+
+				8 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aemond }
+					}
+					scope:child = { change_first_name = Aemond }
+				}
+
+
+				################################
+				# VERY RARE
+				################################
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aerion }
+					}
+					scope:child = { change_first_name = Aerion }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aeryn }
+					}
+					scope:child = { change_first_name = Aeryn }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aelor }
+					}
+					scope:child = { change_first_name = Aelor }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aelyx }
+					}
+					scope:child = { change_first_name = Aelyx }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aenar }
+					}
+					scope:child = { change_first_name = Aenar }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Maenar }
+					}
+					scope:child = { change_first_name = Maenar }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Matarys }
+					}
+					scope:child = { change_first_name = Matarys }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Valarr }
+					}
+					scope:child = { change_first_name = Valarr }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aegor }
+					}
+					scope:child = { change_first_name = Aegor }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Maegon }
+					}
+					scope:child = { change_first_name = Maegon }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Maelys }
+					}
+					scope:child = { change_first_name = Maelys }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Bearaxes }
+					}
+					scope:child = { change_first_name = Bearaxes }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Bearlerion }
+					}
+					scope:child = { change_first_name = Bearlerion }
+				}
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Beargar }
+					}
+					scope:child = { change_first_name = Beargar }
+				}
+
+
+				################################
+				# AENYS
+				#
+				# Normally impossible.
+				# Eccentric or Arbitrary fathers only.
+				################################
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Aenys }
+
+						scope:father = {
+							OR = {
+								has_trait = eccentric
+								has_trait = arbitrary
+							}
+						}
+					}
+					scope:child = {
+						change_first_name = Aenys
+						add_character_modifier = {
+							modifier = tno_named_aenys_modifier
+						}
+					}
+					scope:father = {
+						add_prestige = -1000
+						add_character_modifier = {
+							modifier = tno_named_son_aenys_parent_modifier
+						}
+					}
+				}
+
+
+				################################
+				# MAEGOR
+				#
+				# Normally impossible.
+				# Sadistic, Eccentric, Lunatic
+				# or Possessed fathers only.
+				################################
+
+				2 = {
+					trigger = {
+						targaryen_name_available_trigger = { NAME = Maegor }
+
+						scope:father = {
+							OR = {
+								has_trait = sadistic
+								has_trait = eccentric
+								has_trait = lunatic
+								has_trait = possessed
+							}
+						}
+					}
+					scope:child = {
+						change_first_name = Maegor
+						add_character_modifier = {
+							modifier = tno_named_maegor_modifier
+						}
+					}
+					scope:father = {
+						add_prestige = -1000
+						add_character_modifier = {
+							modifier = tno_named_son_maegor_parent_modifier
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+
+########################################
+# FEMALE HOUSE TARGARYEN CHILDREN
+########################################
+
+targaryen_female_naming_birth_effect = {
+	if = {
+		limit = {
+			exists = scope:child
+			exists = scope:father
+			exists = scope:mother
+
+			scope:child = {
+				is_female = yes
+
+				house ?= {
+					has_base_name = "dynn_Targaryen"
+				}
+			}
+		}
+
+		random_list = {
+
+			################################
+			# VERY COMMON
+			################################
+
+			100 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Daenerys } }
+				scope:child = { change_first_name = Daenerys }
+			}
+			100 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Rhaena } }
+				scope:child = { change_first_name = Rhaena }
+			}
+			100 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Rhaenys } }
+				scope:child = { change_first_name = Rhaenys }
+			}
+
+			################################
+			# COMMON
+			################################
+
+			50 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Daella } }
+				scope:child = { change_first_name = Daella }
+			}
+			50 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Elaena } }
+				scope:child = { change_first_name = Elaena }
+			}
+			50 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Rhaella } }
+				scope:child = { change_first_name = Rhaella }
+			}
+			50 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Visenya } }
+				scope:child = { change_first_name = Visenya }
+			}
+
+			################################
+			# UNCOMMON
+			################################
+
+			20 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Alysanne } }
+				scope:child = { change_first_name = Alysanne }
+			}
+			20 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Alyssa } }
+				scope:child = { change_first_name = Alyssa }
+			}
+			20 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Baela } }
+				scope:child = { change_first_name = Baela }
+			}
+			20 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Daena } }
+				scope:child = { change_first_name = Daena }
+			}
+			20 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Daenys } }
+				scope:child = { change_first_name = Daenys }
+			}
+			20 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Naerys } }
+				scope:child = { change_first_name = Naerys }
+			}
+			20 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Vaella } }
+				scope:child = { change_first_name = Vaella }
+			}
+
+			################################
+			# RARE
+			################################
+
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aelora } }
+				scope:child = { change_first_name = Aelora }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aemma } }
+				scope:child = { change_first_name = Aemma }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aerea } }
+				scope:child = { change_first_name = Aerea }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Daenaera } }
+				scope:child = { change_first_name = Daenaera }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Daenora } }
+				scope:child = { change_first_name = Daenora }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Gael } }
+				scope:child = { change_first_name = Gael }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Helaena } }
+				scope:child = { change_first_name = Helaena }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Jaehaera } }
+				scope:child = { change_first_name = Jaehaera }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Laena } }
+				scope:child = { change_first_name = Laena }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Larra } }
+				scope:child = { change_first_name = Larra }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Maegelle } }
+				scope:child = { change_first_name = Maegelle }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Rhae } }
+				scope:child = { change_first_name = Rhae }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Rhaelle } }
+				scope:child = { change_first_name = Rhaelle }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Rhaenyra } }
+				scope:child = { change_first_name = Rhaenyra }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Saera } }
+				scope:child = { change_first_name = Saera }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Shaera } }
+				scope:child = { change_first_name = Shaera }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Shiera } }
+				scope:child = { change_first_name = Shiera }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Valaena } }
+				scope:child = { change_first_name = Valaena }
+			}
+			8 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Viserra } }
+				scope:child = { change_first_name = Viserra }
+			}
+
+			################################
+			# VERY RARE
+			################################
+
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Shaena } }
+				scope:child = { change_first_name = Shaena }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aegella } }
+				scope:child = { change_first_name = Aegella }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aegelle } }
+				scope:child = { change_first_name = Aegelle }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aelinor } }
+				scope:child = { change_first_name = Aelinor }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aenella } }
+				scope:child = { change_first_name = Aenella }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Araelle } }
+				scope:child = { change_first_name = Araelle }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aranea } }
+				scope:child = { change_first_name = Aranea }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Auraenna } }
+				scope:child = { change_first_name = Auraenna }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Aurelle } }
+				scope:child = { change_first_name = Aurelle }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Eliana } }
+				scope:child = { change_first_name = Eliana }
+			}
+			2 = {
+				trigger = { targaryen_female_name_available_trigger = { NAME = Maella } }
+				scope:child = { change_first_name = Maella }
+			}
+		}
+	}
+}
