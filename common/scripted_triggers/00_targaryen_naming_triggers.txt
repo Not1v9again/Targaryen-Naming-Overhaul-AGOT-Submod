@@ -1,0 +1,57 @@
+﻿targaryen_has_duplicate_male_name_trigger = {
+	OR = {
+		# Same name as father
+		has_first_name_strict = { character = scope:father }
+
+		# Same name as one of father's other children
+		scope:father = {
+			any_child = {
+				even_if_dead = yes
+				this != scope:child
+				has_first_name_strict = { character = scope:child }
+			}
+		}
+	}
+}
+
+targaryen_name_available_trigger = {
+	# Father cannot already have this name
+	scope:father = {
+		NOT = {
+			has_first_name_strict = $NAME$
+		}
+
+		# None of father's other children may already have this name
+		NOT = {
+			any_child = {
+				even_if_dead = yes
+				this != scope:child
+				has_first_name_strict = $NAME$
+			}
+		}
+	}
+}
+
+# Female names cannot duplicate any paternal or maternal sibling,
+# including siblings who have died.
+targaryen_female_name_available_trigger = {
+	scope:father = {
+		NOT = {
+			any_child = {
+				even_if_dead = yes
+				this != scope:child
+				has_first_name_strict = $NAME$
+			}
+		}
+	}
+
+	scope:mother = {
+		NOT = {
+			any_child = {
+				even_if_dead = yes
+				this != scope:child
+				has_first_name_strict = $NAME$
+			}
+		}
+	}
+}
