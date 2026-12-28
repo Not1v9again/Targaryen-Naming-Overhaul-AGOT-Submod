@@ -1,57 +1,113 @@
-﻿targaryen_has_duplicate_male_name_trigger = {
+﻿# Determines whether the naming overhaul applies to a child.
+# House Targaryen is the default and the fallback for saves created
+# before the game rule existed.
+tno_targaryen_naming_scope_trigger = {
 	OR = {
-		# Same name as father
-		has_first_name_strict = { character = scope:father }
+		AND = {
+			has_game_rule = tno_naming_scope_targaryen_dynasty
+			dynasty = dynasty:dynn_Targaryen
+		}
 
-		# Same name as one of father's other children
-		scope:father = {
-			any_child = {
-				even_if_dead = yes
-				this != scope:child
-				has_first_name_strict = { character = scope:child }
+		AND = {
+			NOT = {
+				has_game_rule = tno_naming_scope_targaryen_dynasty
+			}
+
+			house ?= {
+				has_base_name = "dynn_Targaryen"
 			}
 		}
 	}
 }
 
+# A name is unavailable if either legal parent or any living or dead
+# paternal or maternal sibling already has it.
 targaryen_name_available_trigger = {
-	# Father cannot already have this name
-	scope:father = {
-		NOT = {
-			has_first_name_strict = $NAME$
+	trigger_if = {
+		limit = { exists = scope:father }
+		scope:father = {
+			NOT = { has_first_name_strict = $NAME$ }
+			NOT = {
+				any_child = {
+					even_if_dead = yes
+					this != scope:child
+					has_first_name_strict = $NAME$
+				}
+			}
 		}
+	}
 
-		# None of father's other children may already have this name
-		NOT = {
-			any_child = {
-				even_if_dead = yes
-				this != scope:child
-				has_first_name_strict = $NAME$
+	trigger_if = {
+		limit = { exists = scope:mother }
+		scope:mother = {
+			NOT = { has_first_name_strict = $NAME$ }
+			NOT = {
+				any_child = {
+					even_if_dead = yes
+					this != scope:child
+					has_first_name_strict = $NAME$
+				}
 			}
 		}
 	}
 }
 
-# Female names cannot duplicate any paternal or maternal sibling,
-# including siblings who have died.
+# Female and male pools intentionally use the same availability rules.
 targaryen_female_name_available_trigger = {
-	scope:father = {
-		NOT = {
-			any_child = {
-				even_if_dead = yes
-				this != scope:child
-				has_first_name_strict = $NAME$
+	targaryen_name_available_trigger = { NAME = $NAME$ }
+}
+
+# CK3 checks cultural equivalence for has_first_name. AGOT defines all
+# five in aegon_male. Retain the exact keys as fallbacks for literal names.
+tno_has_aegon_name_trigger = {
+	OR = {
+		has_first_name = Aegon
+		has_first_name_strict = Aegon
+		has_first_name_strict = Aegon_Hash
+		has_first_name_strict = Bearaxes
+		has_first_name_strict = Bearlerion
+		has_first_name_strict = Beargar
+	}
+}
+
+# Scan each legal parent's family once per entry. Any match vetoes all
+# four weighted variants. Dead siblings count, the newborn itself does not.
+tno_aegon_available_trigger = {
+	trigger_if = {
+		limit = { exists = scope:father }
+		scope:father = {
+			NOR = {
+				tno_has_aegon_name_trigger = yes
+				any_child = {
+					even_if_dead = yes
+					this != scope:child
+					tno_has_aegon_name_trigger = yes
+				}
 			}
 		}
 	}
-
-	scope:mother = {
-		NOT = {
-			any_child = {
-				even_if_dead = yes
-				this != scope:child
-				has_first_name_strict = $NAME$
+	trigger_if = {
+		limit = { exists = scope:mother }
+		scope:mother = {
+			NOR = {
+				tno_has_aegon_name_trigger = yes
+				any_child = {
+					even_if_dead = yes
+					this != scope:child
+					tno_has_aegon_name_trigger = yes
+				}
 			}
+		}
+	}
+}
+
+# Called only with two living legal parents. Filter the spouse list to
+# the actual pair, including when a ruler has multiple marriages.
+tno_parents_marriage_type_trigger = {
+	scope:father = {
+		any_spouse = {
+			this = scope:mother
+			$TYPE$ = yes
 		}
 	}
 }

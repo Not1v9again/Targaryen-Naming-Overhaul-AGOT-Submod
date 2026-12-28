@@ -1412,8 +1412,25 @@ on_birth_child = {
 		agot_birth_effects = yes
 
 		# Targaryen Naming Overhaul
-		targaryen_naming_birth_effect = yes
-		targaryen_female_naming_birth_effect = yes
+		# Preserve naming authority for manual Aenys/Maegor consequences,
+		# including when the player replaces a canon child's assigned name.
+		tno_save_naming_authority_effect = yes
+
+		# Use CK3AGOT's own canon-child registry to protect historical names.
+		if = {
+			limit = {
+				scope:child = {
+					NOT = {
+						any_in_global_list = {
+							variable = agot_born_canon_children_scopes
+							this = scope:child
+						}
+					}
+				}
+			}
+			targaryen_naming_birth_effect = yes
+			targaryen_female_naming_birth_effect = yes
+		}
 
 	}
 }

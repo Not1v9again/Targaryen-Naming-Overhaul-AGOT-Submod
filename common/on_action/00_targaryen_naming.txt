@@ -1,1 +1,2 @@
-﻿
+﻿# Intentionally empty. Birth now reads the parents' marriage directly.
+# Overwrite the old marriage and divorce listeners when updating from 1.0.4.

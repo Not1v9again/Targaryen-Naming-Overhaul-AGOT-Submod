@@ -1,21 +1,20 @@
-Version 1.0
+# Targaryen Naming Overhaul - AGOT Submod
 
-Targaryen Naming Overhaul changes the automatic naming of children born into House Targaryen.
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3785666147) · Version 1.0.6
 
-Male Targaryen names are selected from a pool based on their historical use within the dynasty. Primary heirs receive a more conservative selection of established royal names, while ordinary sons have access to a broader range of canon and rare Valyrian names.
+Requires **A Game of Thrones** for Crusader Kings III. Load this submod after A Game of Thrones.
 
-Female Targaryen names use a separate weighted pool built primarily from names used by Targaryen women and queens connected to the dynasty. A small selection of Valyrian names can appear on rare occasions.
+By default, the overhaul changes automatic naming for children born into House Targaryen. The **Entire Targaryen Dynasty** game rule extends it to House Blackfyre and other cadet houses, including new ones created during a campaign.
 
-The submod prevents children from receiving the same name as a living or deceased sibling. Sons are also prevented from being named after their father.
+Primary heirs draw from a narrower pool of established royal names. Other sons can receive a wider range of names, including rare Valyrian ones. Daughters have a separate weighted pool drawn mainly from Targaryen women and queens connected to the dynasty.
 
-Aenys and Maegor are normally excluded from automatic naming. They can only appear when the father possesses specific personality traits.
+The automatic selection excludes names used by either parent or by living or deceased siblings. The naming parent is normally the father in a patrilineal marriage and the mother in a matrilineal marriage.
 
-Aenys requires an Eccentric or Arbitrary father.
+## Aenys and Maegor
 
-Maegor requires a Sadistic, Eccentric, Lunatic, or Possessed father.
+These names have additional requirements for automatic selection.
 
-Choosing either name brings substantial prestige and opinion consequences for the father, while the child receives a permanent reputation and prestige penalty associated with the name.
+- **Aenys** requires an Eccentric or Arbitrary naming parent.
+- **Maegor** requires a Sadistic, Eccentric, Lunatic or Possessed naming parent.
 
-This submod only changes the automatic naming of House Targaryen children. Other Valyrian houses and cultures continue using the naming systems provided by CK3AGOT.
-
-Link: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3785666147)
+The submod checks the child's name one day after birth. If the name is Aenys or Maegor, the child receives a permanent modifier. The naming parent, if still alive, loses 1,000 prestige and receives an opinion penalty.

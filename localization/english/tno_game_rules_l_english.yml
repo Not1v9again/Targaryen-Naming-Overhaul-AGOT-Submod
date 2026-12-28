@@ -1,0 +1,6 @@
+﻿l_english:
+ rule_tno_naming_scope:0 "Targaryen Naming Overhaul: Scope"
+ setting_tno_naming_scope_house_targaryen:0 "House Targaryen"
+ setting_tno_naming_scope_house_targaryen_desc:0 "Only House Targaryen uses these naming rules."
+ setting_tno_naming_scope_targaryen_dynasty:0 "Entire Targaryen Dynasty"
+ setting_tno_naming_scope_targaryen_dynasty_desc:0 "All branches of the dynasty use these rules, including House Blackfyre and new cadet houses."

@@ -1,0 +1,53 @@
+﻿namespace = tno_naming
+
+# Read the name one day after birth. Only the living parent chosen at birth
+# can receive the parent penalty. Never redirect it after a death or remarriage.
+tno_naming.0001 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = tno_pending_naming_authority }
+
+			if = {
+				limit = {
+					is_female = no
+					has_first_name_strict = Aenys
+				}
+				add_character_modifier = {
+					modifier = tno_named_aenys_modifier
+				}
+				var:tno_pending_naming_authority ?= {
+					if = {
+						limit = { is_alive = yes }
+						add_prestige = -1000
+						add_character_modifier = {
+							modifier = tno_named_son_aenys_parent_modifier
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					is_female = no
+					has_first_name_strict = Maegor
+				}
+				add_character_modifier = {
+					modifier = tno_named_maegor_modifier
+				}
+				var:tno_pending_naming_authority ?= {
+					if = {
+						limit = { is_alive = yes }
+						add_prestige = -1000
+						add_character_modifier = {
+							modifier = tno_named_son_maegor_parent_modifier
+						}
+					}
+				}
+			}
+
+			remove_variable = tno_pending_naming_authority
+		}
+	}
+}

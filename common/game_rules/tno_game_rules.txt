@@ -1,0 +1,13 @@
+﻿tno_naming_scope = {
+	categories = {
+		game_modes
+	}
+
+	default = tno_naming_scope_house_targaryen
+
+	tno_naming_scope_house_targaryen = {
+	}
+
+	tno_naming_scope_targaryen_dynasty = {
+	}
+}

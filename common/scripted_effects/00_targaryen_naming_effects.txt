@@ -1,4 +1,81 @@
-﻿targaryen_naming_birth_effect = {
+﻿# on_birth_child supplies the recognized father, even for hidden parentage.
+# A previous spouse or a new spouse outside that pair has no authority.
+tno_select_naming_parent_effect = {
+	if = {
+		limit = {
+			exists = scope:mother
+			exists = scope:father
+			scope:mother = { is_alive = yes }
+			scope:father = { is_alive = yes }
+		}
+		if = {
+			limit = { tno_parents_marriage_type_trigger = { TYPE = matrilinear_marriage } }
+			scope:mother = { save_scope_as = tno_naming_parent }
+		}
+		else_if = {
+			limit = { tno_parents_marriage_type_trigger = { TYPE = patrilinear_marriage } }
+			scope:father = { save_scope_as = tno_naming_parent }
+		}
+		# Without a current contract, keep the 1.0.4 house fallback.
+		else_if = {
+			limit = {
+				exists = scope:child.house
+				exists = scope:mother.house
+				scope:child.house = scope:mother.house
+				OR = {
+					NOT = { exists = scope:father.house }
+					NOT = { scope:child.house = scope:father.house }
+				}
+			}
+			scope:mother = { save_scope_as = tno_naming_parent }
+		}
+		else = {
+			scope:father = { save_scope_as = tno_naming_parent }
+		}
+	}
+	# A deceased parent still counts in the child's family name exclusions.
+	else_if = {
+		limit = {
+			exists = scope:mother
+			scope:mother = { is_alive = yes }
+		}
+		scope:mother = { save_scope_as = tno_naming_parent }
+	}
+	else_if = {
+		limit = {
+			exists = scope:father
+			scope:father = { is_alive = yes }
+		}
+		scope:father = { save_scope_as = tno_naming_parent }
+	}
+}
+
+tno_save_naming_authority_effect = {
+	if = {
+		limit = {
+			exists = scope:child
+			scope:child = { tno_targaryen_naming_scope_trigger = yes }
+		}
+		tno_select_naming_parent_effect = yes
+
+		# Preserve the choice through the naming widget, including canon births.
+		if = {
+			limit = { exists = scope:tno_naming_parent }
+			scope:child = {
+				set_variable = {
+					name = tno_pending_naming_authority
+					value = scope:tno_naming_parent
+				}
+				trigger_event = {
+					id = tno_naming.0001
+					days = 1
+				}
+			}
+		}
+	}
+}
+
+targaryen_naming_birth_effect = {
 
 	########################################
 	# ONLY MALE HOUSE TARGARYEN CHILDREN
@@ -7,14 +84,11 @@
 	if = {
 		limit = {
 			exists = scope:child
-			exists = scope:father
+			exists = scope:tno_naming_parent
 
 			scope:child = {
 				is_female = no
-
-				house ?= {
-					has_base_name = "dynn_Targaryen"
-				}
+				tno_targaryen_naming_scope_trigger = yes
 			}
 		}
 
@@ -25,7 +99,7 @@
 		if = {
 			limit = {
 				scope:child = {
-					is_primary_heir_of = scope:father
+					is_primary_heir_of = scope:tno_naming_parent
 				}
 			}
 
@@ -37,7 +111,7 @@
 
 				120 = {
 					trigger = {
-						targaryen_name_available_trigger = { NAME = Aegon }
+						tno_aegon_available_trigger = yes
 					}
 					scope:child = { change_first_name = Aegon }
 				}
@@ -104,6 +178,15 @@
 				35 = {
 					trigger = {
 						targaryen_name_available_trigger = { NAME = Daemon }
+						trigger_if = {
+							limit = { game_start_date >= 8196.11.22 }
+							scope:child = {
+								OR = {
+									house ?= house:house_Blackfyre
+									house ?= house:house_Bittersteel
+								}
+							}
+						}
 					}
 					scope:child = { change_first_name = Daemon }
 				}
@@ -151,7 +234,7 @@
 
 				100 = {
 					trigger = {
-						targaryen_name_available_trigger = { NAME = Aegon }
+						tno_aegon_available_trigger = yes
 					}
 					scope:child = { change_first_name = Aegon }
 				}
@@ -206,6 +289,15 @@
 				50 = {
 					trigger = {
 						targaryen_name_available_trigger = { NAME = Daemon }
+						trigger_if = {
+							limit = { game_start_date >= 8196.11.22 }
+							scope:child = {
+								OR = {
+									house ?= house:house_Blackfyre
+									house ?= house:house_Bittersteel
+								}
+							}
+						}
 					}
 					scope:child = { change_first_name = Daemon }
 				}
@@ -368,6 +460,15 @@
 				2 = {
 					trigger = {
 						targaryen_name_available_trigger = { NAME = Aegor }
+						trigger_if = {
+							limit = { game_start_date >= 8196.11.22 }
+							scope:child = {
+								OR = {
+									house ?= house:house_Blackfyre
+									house ?= house:house_Bittersteel
+								}
+							}
+						}
 					}
 					scope:child = { change_first_name = Aegor }
 				}
@@ -388,21 +489,21 @@
 
 				2 = {
 					trigger = {
-						targaryen_name_available_trigger = { NAME = Bearaxes }
+						tno_aegon_available_trigger = yes
 					}
 					scope:child = { change_first_name = Bearaxes }
 				}
 
 				2 = {
 					trigger = {
-						targaryen_name_available_trigger = { NAME = Bearlerion }
+						tno_aegon_available_trigger = yes
 					}
 					scope:child = { change_first_name = Bearlerion }
 				}
 
 				2 = {
 					trigger = {
-						targaryen_name_available_trigger = { NAME = Beargar }
+						tno_aegon_available_trigger = yes
 					}
 					scope:child = { change_first_name = Beargar }
 				}
@@ -412,14 +513,14 @@
 				# AENYS
 				#
 				# Normally impossible.
-				# Eccentric or Arbitrary fathers only.
+				# Eccentric or Arbitrary naming authorities only.
 				################################
 
 				2 = {
 					trigger = {
 						targaryen_name_available_trigger = { NAME = Aenys }
 
-						scope:father = {
+						scope:tno_naming_parent = {
 							OR = {
 								has_trait = eccentric
 								has_trait = arbitrary
@@ -428,15 +529,6 @@
 					}
 					scope:child = {
 						change_first_name = Aenys
-						add_character_modifier = {
-							modifier = tno_named_aenys_modifier
-						}
-					}
-					scope:father = {
-						add_prestige = -1000
-						add_character_modifier = {
-							modifier = tno_named_son_aenys_parent_modifier
-						}
 					}
 				}
 
@@ -446,14 +538,14 @@
 				#
 				# Normally impossible.
 				# Sadistic, Eccentric, Lunatic
-				# or Possessed fathers only.
+				# or Possessed naming authorities only.
 				################################
 
 				2 = {
 					trigger = {
 						targaryen_name_available_trigger = { NAME = Maegor }
 
-						scope:father = {
+						scope:tno_naming_parent = {
 							OR = {
 								has_trait = sadistic
 								has_trait = eccentric
@@ -464,15 +556,6 @@
 					}
 					scope:child = {
 						change_first_name = Maegor
-						add_character_modifier = {
-							modifier = tno_named_maegor_modifier
-						}
-					}
-					scope:father = {
-						add_prestige = -1000
-						add_character_modifier = {
-							modifier = tno_named_son_maegor_parent_modifier
-						}
 					}
 				}
 			}
@@ -489,15 +572,11 @@ targaryen_female_naming_birth_effect = {
 	if = {
 		limit = {
 			exists = scope:child
-			exists = scope:father
-			exists = scope:mother
+			exists = scope:tno_naming_parent
 
 			scope:child = {
 				is_female = yes
-
-				house ?= {
-					has_base_name = "dynn_Targaryen"
-				}
+				tno_targaryen_naming_scope_trigger = yes
 			}
 		}
 
